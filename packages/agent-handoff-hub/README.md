@@ -6,7 +6,7 @@
 - **DeepSeek Harness（DSH）**：进程内 Cordis 插件，直接用 `ctx.tokenMeter.contextPressure()`，不重写计量、不替换自带压缩器。
 - **豆包工作**：只提供通用 Skill（任务节点检查点）；上下文自动监测标记为 **UNSUPPORTED**。
 
-## 30 秒 Quickstart
+## 30 秒快速上手
 
 ```powershell
 git clone <REPO_URL> AgentHandoffHub

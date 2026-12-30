@@ -1,21 +1,19 @@
 # AgentCollabSuite
 
-> **One repo, three building blocks for multi-agent collaboration on a single machine.**
+> **一套仓库，三大组件，让同一台电脑上的多个 AI 智能体无缝协作。**
 > 纵向无损交接 + 横向多 CLI 派单总线 + 桌面透明悬浮窗 —— 把「换会话就失忆、多 CLI 各干各的、看不到进度」三件事一次解决。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#适用场景--use-cases)
-
-[中文](#中文说明) · [English](#english-overview)
+[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#适用场景)
 
 ---
 
-## 中文说明
+## 项目简介
 
 ### 这是什么
 
-**AgentCollabSuite** 是一个本地优先（local-first）、零云端依赖的多智能体协作工具套件。它把三个原本独立演进、但彼此严丝合缝的组件收进同一个 Monorepo：
+**AgentCollabSuite** 是一个本地优先、零云端依赖的多智能体协作工具套件。它把三个原本独立演进、但彼此严丝合缝的组件收进同一个单体仓库（Monorepo）：
 
 | 模块 | 目录 | 一句话定位 | 技术栈 |
 | --- | --- | --- | --- |
@@ -34,7 +32,7 @@
 - **纯文件、可审计**：没有数据库、没有守护进程、没有云服务。所有状态落盘为人类可读的 Markdown / JSONL，可 `git diff`、可离线备份。
 - **零第三方依赖的核心**：AHH 与 CollabBus 仅用 Python 标准库，Windows 开箱即用；CollabWidget 只提供窗口外壳，界面直接复用总线自带的 `web_hud.html`。
 - **结论必须独立验证**：AHH 的 `verify` 把 `[ok]` / `[fail]` / `[??]` 三态分开，`status=PASS` 只是上一会话的自评，不算验收；正文篡改可被 `body_hash` 发现。
-- **默认安全**：写宿主配置默认 dry-run；HTTP 只绑定回环地址；写入前对 Key / Token / 私钥 / Bearer 做模式脱敏；路径穿越被拒绝。
+- **默认安全**：写宿主配置默认只预演、不直接落盘；HTTP 只绑定回环地址；写入前对 Key / Token / 私钥 / Bearer 做模式脱敏；路径穿越被拒绝。
 - **开源可复现**：MIT 许可，方法论沉淀在 [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)。
 
 ### 架构图
@@ -93,7 +91,7 @@ AgentCollabSuite/
     └── collab-widget/           # 悬浮窗：Tauri 2 外壳 src/main.rs · tauri.conf.json · 权限清单
 ```
 
-### 模块 30 秒 Quickstart
+### 模块 30 秒快速上手
 
 > 以下命令在仓库根目录执行（Windows PowerShell）。所有运行态数据目录（`.handoff/`、`.collab/`、`app-data/` 等）已在 `.gitignore` 中排除。
 
@@ -171,57 +169,13 @@ cargo tauri build
 3. **多引擎成本最优路由 + 并发防撞**：按任务难度 / 成本 / 时效把任务分给不同引擎；同一文件同时只允许一个写入方，用分支 / 工作树 / 独立任务目录隔离。
 4. **4 条反防御性编程红线**：不伪造成功、不放宽门禁换通过、不隐瞒失败与未验证项、不越权触碰工作范围外的文件与真实数据。
 
-### 适用场景 / Use cases
+### 适用场景
 
 - 同时使用多个 AI CLI / Agent（例如 Codex、Claude 系、国产大模型 CLI、桌面 AI 助手）协作完成一个本地项目。
 - 长任务跨会话接力，需要把已验证事实与未验证假设分开交给下一个会话。
 - 需要把任务流、回单全文、进度以纯文件形式留痕、可审计、可离线恢复。
 - 仅建议在**可信本机**使用：CollabBus 的身份由命令行参数声明，不做认证鉴权，请勿暴露到公网或多人共用主机。
 
-### License
+### 开源许可
 
 [MIT](LICENSE) © 2026 Aaron-cell707
-
----
-
-## English Overview
-
-**AgentCollabSuite** is a local-first, zero-cloud toolkit for multi-agent collaboration on one machine. It bundles three complementary components into a single Monorepo:
-
-| Module | Path | Role | Stack |
-| --- | --- | --- | --- |
-| **AgentHandoffHub (AHH)** | [`packages/agent-handoff-hub`](packages/agent-handoff-hub) | **Vertical lossless handoff**: context-pressure monitoring + a unified `CURRENT.md` so facts survive switching agents or sessions | Python stdlib (zero third-party deps) + tiny Node adapter |
-| **CollabBus** | [`packages/collab-bus`](packages/collab-bus) | **Horizontal multi-CLI dispatch bus**: file-persisted dispatch / claim / reply / review with a live browser HUD | Python stdlib + single-file HTML/JS |
-| **CollabWidget** | [`packages/collab-widget`](packages/collab-widget) | **Desktop transparent overlay**: docks the CollabBus HUD as an always-on-top mini card with three-edge snapping | Tauri 2 (Rust + WebView2) |
-
-**Why it matters**
-
-- **Vertical handoff** — AHH separates verified facts, inferences and unverified claims into fixed sections, protects the body with `body_hash`, and makes `verify` return a three-state result (`ok` / `fail` / `??`). A previous session's `status=PASS` is never treated as acceptance.
-- **Horizontal dispatch** — CollabBus keeps the whole state machine (`queued → running → done/failed`) in an append-only JSONL log plus per-task Markdown files, so every dispatch and reply is auditable and recoverable offline.
-- **Always visible** — CollabWidget is a thin Tauri 2 shell that loads the bus HUD in `?mode=mini&desktop=1` mode, snaps to the left / right / top screen edge, and expands into the full panel on click.
-
-**Architecture** (see the Mermaid diagram above): AHH handles time-axis continuity, CollabBus handles agent-to-agent messaging, and CollabWidget is a read-only desktop view over the bus.
-
-**Quickstart (30 seconds each)**
-
-```powershell
-# AHH: initialize, verify and resume a handoff in any project
-cd packages\agent-handoff-hub
-.\ahh.cmd "<your-project>" init
-.\ahh.cmd "<your-project>" tasks
-
-# CollabBus: start the HUD, dispatch a task, reply with a UTF-8 body file
-cd ..\collab-bus
-.\cb.cmd hud --project . --open
-.\cb.cmd dispatch --project . --from Codex --to Doubao --title "Check README" --body "Read README.md and tell me how to stop the HUD."
-python -B -m unittest discover -s . -p "test_*.py" -v
-
-# CollabWidget: build the Tauri 2 shell (HUD must already be running)
-cd ..\collab-widget
-cargo install tauri-cli --version "^2"
-cargo tauri build
-```
-
-**Methodology** — [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) captures four general engineering disciplines: a lightweight orchestrator that does not touch delegated work directly, a two-step circuit breaker for read-only investigation, cost-optimal routing across engines with concurrency collision avoidance, and four anti-defensive-programming red lines (never fake success, never weaken gates, never hide failures or unverified items, never write outside scope).
-
-**License** — [MIT](LICENSE) © 2026 Aaron-cell707

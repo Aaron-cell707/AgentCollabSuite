@@ -76,6 +76,6 @@ Cargo.toml / Cargo.lock     依赖锁定
 - 仅服务本机回环地址上的 CollabBus HUD，不面向公网或多用户场景。
 - 图标为占位级小尺寸图标，正式发布前建议替换。
 
-## License
+## 开源许可
 
 [MIT](LICENSE)

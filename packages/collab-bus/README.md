@@ -24,7 +24,7 @@ cb.cmd ──► bus.py（单文件核心，Python 标准库）
 - **基础脱敏**：写入事件和正文前，`clean()` 会把 `token` / `password` / `secret` / `api_key` / `Bearer` 等键值以及 `sk-`、`ghp_`、`github_pat_` 形式的密钥替换为 `***`。这只是兜底，**仍请不要在任务正文里提交任何凭据**。
 - **HUD**：单文件 `web_hud.html`（无外链、无构建步骤），通过 `/api/state`、`/api/body`、`/api/usage` 读取数据；若本机装有 Antigravity CLI（`agy usage`）则顺带显示其额度，没有也不影响其他功能。
 
-## 30 秒 Quickstart
+## 30 秒快速上手
 
 ```powershell
 git clone <本仓库地址> CollabBus
@@ -98,6 +98,6 @@ python -m unittest discover -s . -p "test_*.py"
 - HTTP 服务只绑定回环地址且只读，不提供任何写接口。
 - 内置脱敏只是模式匹配兜底，不能识别所有敏感信息；派单前请自行确认正文与仓库中不含凭据、私人路径或隐私数据。
 
-## License
+## 开源许可
 
 [MIT](LICENSE)
