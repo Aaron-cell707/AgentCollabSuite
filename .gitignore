@@ -1,0 +1,56 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# ---------- Node / JS ----------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Rust / Tauri ----------
+target/
+gen/
+*.exe
+*.pdb
+*.dll
+*.lib
+*.rlib
+*.rmeta
+*.msi
+*.dmg
+*.AppImage
+
+# ---------- Runtime data ----------
+.collab/
+.ahh/
+.handoff/
+app-data/
+EBWebView/
+.cb-test-*/
+
+# ---------- Local secrets / local-only docs ----------
+.env
+.env.*
+*.local
+ACCEPTANCE.md
+
+# ---------- Editors ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- OS junk ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/

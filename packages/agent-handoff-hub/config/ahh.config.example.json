@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "handoff": { "root": ".handoff", "keep_history": 0 },
+  "thresholds": { "warn": 0.65, "handoff": 0.75, "protect": 0.85 },
+  "latch": { "reset_below": 0.55 },
+  "windows": { "default": null, "by_model": {} },
+  "models": {
+    "example-small-window": {
+      "context_window": 131072,
+      "thresholds": { "warn": 0.7, "handoff": 0.8, "protect": 0.9 }
+    }
+  },
+  "redaction": { "enabled": true },
+  "cli": "python -m ahh"
+}

@@ -1,0 +1,47 @@
+{
+  "task_id": "demo-task",
+  "title": "示例：把交接文件接入某个宿主",
+  "status": "UNVERIFIED",
+  "goal": [
+    "在隔离测试项目里验证 AHH 的保存与恢复流程"
+  ],
+  "acceptance": [
+    "CURRENT.md 可被另一个 Agent 读取并识别已完成/未验证内容",
+    "并发保存不产生交错内容"
+  ],
+  "constraints": [
+    "不得修改现有 Codex 全局配置",
+    "不得在未授权的情况下安装到生产 profile"
+  ],
+  "verified": [
+    { "fact": "ahh 单元测试全部通过", "evidence": ["E1"] }
+  ],
+  "evidence": [
+    { "id": "E1", "kind": "command", "ref": "python -m unittest discover -s tests -v", "result": "OK" }
+  ],
+  "inferred": [
+    "宿主可能在未来版本改变 rollout 字段名（需要复查）"
+  ],
+  "decisions": [
+    { "decision": "占用率取最后一次请求的 input+output，不取累计计费值", "rationale": "累计值随会话增长，不能代表当前上下文压力" }
+  ],
+  "changed_files": ["ahh/pressure.py"],
+  "tests": [
+    { "command": "python -m unittest discover -s tests", "result": "pass", "evidence": "E1" }
+  ],
+  "pending": [
+    "在实际宿主中做一次端到端演练（需要用户授权）"
+  ],
+  "blockers": [],
+  "next_steps": [
+    "读取 CURRENT.md 后先运行 python -m ahh verify --task demo-task",
+    "复核 changed_files 的哈希是否与磁盘一致，再继续"
+  ],
+  "reverify": [
+    "Codex rollout 的 token_usage_record 字段是否仍存在",
+    "DSH token-meter 的 contextPressure 是否仍返回 pressureTokens/contextWindow"
+  ],
+  "unverified": [
+    "尚未在豆包工作里做端到端自动监测（该宿主不提供 Token）"
+  ]
+}

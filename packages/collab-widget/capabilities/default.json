@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "default",
+  "description": "Allow local CollabBus HUD on 127.0.0.1:18765 to drag, resize, and open full HUD.",
+  "windows": ["main"],
+  "remote": {
+    "urls": ["http://127.0.0.1:18765/*"]
+  },
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-set-widget-expanded",
+    "allow-open-full-hud"
+  ]
+}

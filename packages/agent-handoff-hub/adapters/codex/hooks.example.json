@@ -1,0 +1,67 @@
+{
+  "description": "AHH Codex hooks. Replace <AHH_DIR> with the AHH repository path and <PYTHON_EXE> with an absolute python.exe (the py launcher cannot enumerate installs in constrained hook environments). commandWindows must use PowerShell syntax (call operator '&'): Codex runs hook commands through powershell.exe -NoProfile -Command on Windows, so a bare quoted path followed by an argument is a parser error. Not installed by default; requires project trust and hook review.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"<AHH_DIR>/ahh/hook_entry.py\" SessionStart",
+            "commandWindows": "& '<PYTHON_EXE>' '<AHH_DIR>\\ahh\\hook_entry.py' SessionStart",
+            "timeout": 10,
+            "additionalContextLimit": 600
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"<AHH_DIR>/ahh/hook_entry.py\" UserPromptSubmit",
+            "commandWindows": "& '<PYTHON_EXE>' '<AHH_DIR>\\ahh\\hook_entry.py' UserPromptSubmit",
+            "timeout": 10,
+            "additionalContextLimit": 600
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"<AHH_DIR>/ahh/hook_entry.py\" PreCompact",
+            "commandWindows": "& '<PYTHON_EXE>' '<AHH_DIR>\\ahh\\hook_entry.py' PreCompact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"<AHH_DIR>/ahh/hook_entry.py\" PostCompact",
+            "commandWindows": "& '<PYTHON_EXE>' '<AHH_DIR>\\ahh\\hook_entry.py' PostCompact",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"<AHH_DIR>/ahh/hook_entry.py\" Stop",
+            "commandWindows": "& '<PYTHON_EXE>' '<AHH_DIR>\\ahh\\hook_entry.py' Stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

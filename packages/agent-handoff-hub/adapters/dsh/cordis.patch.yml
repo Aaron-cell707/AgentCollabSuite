@@ -1,0 +1,7 @@
+# AHH adapter bundle patch: mounts one row into the profile roster.
+# Mounting is not enabling: `apply` registers listeners only when the loader
+# activates this row. Install into an isolated test profile:
+#   dsh plugin --profile <test-profile> add <this directory>
+- insert:
+    - id: ahh-handoff
+      name: '@local/ahh-handoff'

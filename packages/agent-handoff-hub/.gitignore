@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+_demo/
+_demo_log.txt
+_test_log.txt
+_hooksim/
+_research/
+.handoff/.state/
+node_modules/
+.ahh/
+.pytest_cache/
+*.log
+# 本机验收日志（含本机绝对路径与用户名，不随开源仓公开；本地保留）
+ACCEPTANCE.md
